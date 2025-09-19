@@ -1,0 +1,629 @@
+:root {
+  --bg1: #eaf2ff;
+  --bg2: #f6f7fb;
+  --text: #111827;
+  --muted: #4b5563;
+  --muted-2: #6b7280;
+  --primary: #2563eb;
+  --error-bg: #fee2e2;
+  --error-fg: #991b1b;
+
+  /* opționale – folosite la footer auto light/dark */
+  --surface: #f8f8f8;
+  --text-muted: #555;
+}
+
+/* =========================================================
+   BASE
+========================================================= */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* =========================================================
+   SHELL + BACKDROP
+========================================================= */
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(1200px 600px at 50% 0%, var(--bg1) 0%, var(--bg2) 50%, #fff 100%);
+  overflow: hidden;
+}
+
+.market-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#d7e7ff 0%, #f2f6ff 40%, #fff 100%),
+    repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(0,0,0,.02) 80px, rgba(0,0,0,.02) 160px);
+  background-blend-mode: multiply;
+  filter: saturate(1.1);
+  pointer-events: none;
+}
+
+/* =========================================================
+   LOGIN CARD
+========================================================= */
+.card {
+  width: min(92vw, 420px);
+  padding: 24px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.8);
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  backdrop-filter: blur(6px);
+}
+
+.title { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.3px; }
+.subtitle { margin: 6px 0 18px; color: var(--muted); }
+
+.form { display: grid; gap: 12px; }
+.label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+
+.input {
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  padding: 0 12px;
+  font-size: 14px;
+  outline: none;
+  transition: box-shadow .15s, border-color .15s;
+}
+.input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(37,99,235,.15); }
+
+.error {
+  background: var(--error-bg);
+  color: var(--error-fg);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.button {
+  height: 44px;
+  border-radius: 12px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(37,99,235,.25);
+}
+.button:disabled { opacity: .8; cursor: not-allowed; }
+
+.hint { font-size: 12px; color: var(--muted-2); text-align: center; }
+
+/* =========================================================
+   OVERLAY + DOORS
+========================================================= */
+.overlay { position: fixed; inset: 0; display: grid; place-items: center; }
+
+.welcome {
+  position: absolute;
+  top: 24px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,.9);
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0,0,0,.06);
+}
+
+.door {
+  position: absolute; top: 0;
+  height: 100%; width: 50%;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.18)),
+    radial-gradient(1200px 600px at 50% 0%, rgba(255,255,255,.20), rgba(255,255,255,.05) 60%, transparent 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.08), rgba(255,255,255,.08) 1px, transparent 1px, transparent 22px);
+  backdrop-filter: blur(10px) saturate(1.1);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  border: 1px solid rgba(255,255,255,.45);
+  border-top: 1px solid rgba(255,255,255,.6);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.25),
+    inset 0 30px 60px rgba(255,255,255,.12),
+    0 20px 60px rgba(0,0,0,.12);
+}
+.door::before,
+.door::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.door::before {
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255,255,255,.28) 8%,
+    rgba(255,255,255,.05) 12%,
+    transparent 20%,
+    transparent 80%,
+    rgba(255,255,255,.05) 88%,
+    rgba(255,255,255,.28) 92%,
+    transparent 100%);
+  mix-blend-mode: screen;
+}
+.door::after {
+  background: linear-gradient(135deg, rgba(255,255,255,.25) 0%, rgba(255,255,255,.10) 18%, transparent 36%);
+  opacity: .6;
+}
+.left-door { left: 0; border-right: 1px solid rgba(0,0,0,.10); display: flex; justify-content: flex-end; align-items: center; }
+.right-door { right: 0; border-left: 1px solid rgba(0,0,0,.10); display: flex; justify-content: flex-start; align-items: center; }
+
+.handle-left,
+.handle-right {
+  width: 7px; height: 124px; border-radius: 4px;
+  background: linear-gradient(180deg, #cbd5e1, #9ca3af);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.65), 0 4px 10px rgba(0,0,0,.15);
+}
+
+.market-content {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 20px; border-radius: 16px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 12px 30px rgba(0,0,0,.08);
+}
+
+/* =========================================================
+   GENERIC CARDS GRID (landing + reuse)
+========================================================= */
+.chef-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.chef-card {
+  position: relative;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.9);
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 12px 26px rgba(0,0,0,.06);
+}
+
+.badge {
+  position: absolute; top: 10px; right: 10px;
+  font-size: 11px; padding: 4px 8px; border-radius: 999px;
+  background: #e5efff; text-transform: uppercase; letter-spacing: .6px;
+}
+.badge.veggie { background: #d7f7df; }
+.badge.comfort { background: #ffe7d6; }
+.badge.dessert { background: #ffe8f3; }
+.badge.vegan   { background: #dfffea; }
+
+.recipe-title { margin: 14px 0 6px; font-size: 16px; font-weight: 800; }
+.recipe-meta  { margin: 0 0 10px; color: #6b7280; font-size: 13px; }
+
+.recipe-btn {
+  border: none; border-radius: 10px;
+  padding: 8px 10px; font-weight: 800;
+  background: #111827; color: #fff; cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0,0,0,.15);
+}
+.recipe-btn:hover { transform: translateY(-1px); }
+
+/* =========================================================
+   HOME (landing)
+========================================================= */
+.home-wrap {
+  position: relative; z-index: 1;
+  width: min(1100px, 94vw); margin: 10px auto 40px;
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.08);
+  backdrop-filter: blur(6px);
+  padding: 18px clamp(14px, 3vw, 24px);
+}
+
+.home-hero {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: clamp(14px, 3vw, 28px);
+  align-items: center;
+  padding: clamp(6px, 1vw, 10px) 0 8px;
+}
+
+.hero-title { margin: 6px 0 10px; font-size: clamp(22px, 3.2vw, 34px); letter-spacing: -0.3px; }
+.hero-sub   { margin: 0 0 12px; color: #4b5563; }
+
+.hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.hero-btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #111827;
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+}
+.hero-btn.ghost {
+  background: transparent;
+  color: #111827;
+  border: 1px solid rgba(0,0,0,.12);
+  box-shadow: none;
+}
+
+/* Door illustration */
+.hero-door-art {
+  position: relative;
+  height: clamp(160px, 26vw, 260px);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.35)),
+    radial-gradient(110% 80% at 50% 0%, #fff 0%, #f1f5ff 45%, #e9f2ff 100%);
+  border: 1px solid rgba(0,0,0,.06);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.6), 0 18px 40px rgba(0,0,0,.08);
+}
+.hero-door-art::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.04), rgba(0,0,0,.04) 1px, transparent 1px, transparent 24px);
+  mix-blend-mode: soft-light;
+}
+.door-gloss { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.55), rgba(255,255,255,.15) 45%, transparent 60%); }
+.door-glint {
+  position: absolute; top: -20%; left: -30%;
+  width: 60%; height: 160%;
+  transform: rotate(22deg);
+  background: linear-gradient(transparent, rgba(255,255,255,.85), transparent);
+  filter: blur(10px);
+  opacity: .55;
+  animation: glint 4.8s ease-in-out infinite;
+}
+@keyframes glint {
+  0%,25% { transform: translateX(0) rotate(22deg); opacity: 0; }
+  40%    { opacity: .55; }
+  70%,100% { transform: translateX(160%) rotate(22deg); opacity: 0; }
+}
+
+/* News list */
+.home-section { margin-top: 14px; }
+.section-title { margin: 0 0 10px; font-size: clamp(18px, 2.2vw, 22px); }
+
+.news-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.news-item {
+  display: grid; grid-template-columns: 70px 1fr; align-items: center;
+  background: rgba(255,255,255,.9);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 12px; padding: 10px 12px;
+}
+.news-date { font-weight: 800; color: #111827; background: rgba(17,24,39,.06); padding: 6px 10px; border-radius: 999px; }
+.news-link { color: #111827; text-decoration: none; }
+.news-link:hover { text-decoration: underline; }
+
+/* =========================================================
+   FLOATING LIST BUTTON
+========================================================= */
+.floating-list-btn {
+  position: fixed; top: 14px; right: 14px; z-index: 10;
+  text-decoration: none; padding: 10px 14px;
+  border-radius: 999px; background: #111827; color: #fff;
+  font-weight: 700; box-shadow: 0 10px 24px rgba(0,0,0,.18); opacity: .95;
+}
+.floating-list-btn:hover { opacity: 1; }
+.floating-list-btn.icon-only {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  padding: 0; font-size: 20px; line-height: 1;
+}
+
+/* =========================================================
+   SHOPPING LIST (beauty)
+========================================================= */
+.shopping-beauty {
+  min-height: 100vh;
+  padding: 22px clamp(14px, 3vw, 26px);
+  background: radial-gradient(1200px 600px at 50% 0%, var(--bg1) 0%, var(--bg2) 50%, #fff 100%);
+}
+
+.shopping-topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.back-link {
+  text-decoration: none; font-weight: 700; color: #111827;
+  background: rgba(255,255,255,.8);
+  padding: 6px 10px; border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.06);
+}
+
+.shopping-h1 { margin: 10px 0 6px; font-size: 28px; letter-spacing: -0.2px; }
+.shopping-sub { margin: 0 0 12px; color: var(--muted); }
+
+.top-right { display: flex; align-items: center; gap: 8px; }
+
+/* Progress ring */
+.ring, .ring-svg { width: 46px; height: 46px; }
+.ring-bg { fill: none; stroke: rgba(0,0,0,.08); stroke-width: 3; }
+.ring-fg { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; transition: stroke-dasharray .3s ease; }
+.ring-text { fill: #111827; font-size: 9px; text-anchor: middle; }
+
+/* Pills */
+.pill {
+  height: 36px; padding: 0 12px; border-radius: 999px; font-weight: 800;
+  border: 1px solid rgba(0,0,0,.08); background: rgba(255,255,255,.9); cursor: pointer;
+}
+.pill.primary { background: var(--primary); color: #fff; border-color: transparent; box-shadow: 0 8px 18px rgba(37,99,235,.2); }
+.pill.ghost   { background: rgba(255,255,255,.6); }
+.pill:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Search row */
+.beauty-search {
+  display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px;
+  margin-top: 8px; padding: 10px; border-radius: 14px;
+  background: rgba(255,255,255,.9);
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 12px 26px rgba(0,0,0,.06);
+}
+.search-icon { text-align: center; opacity: .7; }
+.beauty-input { height: 36px; border: none; outline: none; background: transparent; font-size: 15px; }
+
+/* Quick chips */
+.chip-row { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid rgba(0,0,0,.08);
+  background: rgba(255,255,255,.85);
+  border-radius: 999px; padding: 6px 10px; font-weight: 700; cursor: pointer;
+}
+.chip:hover { background: rgba(255,255,255,.95); }
+
+/* List */
+.toolbar { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; }
+.toggle { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.sort { display: flex; align-items: center; gap: 8px; }
+.sort select { height: 32px; border-radius: 10px; border: 1px solid #e5e7eb; background: #fff; }
+
+.beauty-list { list-style: none; padding: 0; margin: 12px 0 28px; display: grid; gap: 10px; }
+.beauty-item {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 14px;
+  background: rgba(255,255,255,.9);
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 12px 26px rgba(0,0,0,.06);
+}
+.beauty-item.done { opacity: .65; }
+.beauty-check { display: flex; gap: 10px; align-items: center; font-weight: 700; }
+
+.item-actions { display: flex; gap: 6px; }
+.tiny { height: 30px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(0,0,0,.06); cursor: pointer; background: #fff; font-weight: 800; }
+.tiny.ghost  { background: rgba(255,255,255,.75); }
+.tiny.danger { background: #fff0f0; border-color: #fde2e2; color: #b91c1c; }
+
+.empty-state { text-align: center; color: #6b7280; padding: 36px 0; }
+.empty-illustration { font-size: 42px; margin-bottom: 6px; }
+
+/* =========================================================
+   AUTH TWEAKS + OVERLAY SCROLL
+========================================================= */
+.page.page-auth { align-items: start; }
+
+.overlay.overlay-scroll {
+  position: relative; inset: auto; display: block; min-height: 100vh;
+  overflow-y: auto; padding: 12px 0 48px;
+}
+
+/* =========================================================
+   FOOTER (auto light/dark)
+========================================================= */
+footer {
+  background: var(--surface);
+  color: var(--text);
+  padding: 40px 20px 20px;
+  margin-top: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.1);
+  transition: background .3s, color .3s;
+}
+.footer-container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; }
+.footer-col { flex: 1; min-width: 200px; }
+.footer-col h4 { color: var(--primary); font-size: 1.1rem; margin-bottom: 15px; }
+.footer-col p, .footer-col a { color: var(--text-muted); text-decoration: none; font-size: .95rem; }
+.footer-col a:hover { color: var(--primary); }
+.footer-bottom { text-align: center; border-top: 1px solid rgba(0,0,0,.08); padding-top: 15px; margin-top: 20px; font-size: .85rem; color: var(--text-muted); }
+
+body.dark footer { background: #0f172a; color: #e5e7eb; box-shadow: 0 8px 24px rgb(22 22 22); }
+body.dark .footer-col p,
+body.dark .footer-col a { color: #cbd5e1; }
+body.dark .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); color: #cbd5e1; }
+
+/* =========================================================
+   RECIPE RESULTS – FIXED SIZE CARDS
+   (grid flex ca să arate bine chiar și cu 1–2 rezultate)
+========================================================= */
+.chef-grid.fixed-cards {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 12px auto 28px;
+}
+
+.recipe-card {
+  width: clamp(240px, 26vw, 300px);
+  height: 300px;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.recipe-thumb { width: 100%; border-radius: 12px; aspect-ratio: 16/10; object-fit: cover; }
+
+.clamp-2 {
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* acțiuni din card (detalii + source inline) */
+.recipe-actions { display: flex; gap: 8px; margin-top: 2px; flex-wrap: wrap; }
+
+.link-btn {
+  display: inline-block;
+  text-decoration: none;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-weight: 800;
+  background: #111827;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(0,0,0,.15);
+  cursor: pointer;
+}
+.link-btn:hover { transform: translateY(-1px); }
+
+/* blocul de detalii când e afișat sub card, nu în modal */
+.recipe-details {
+  margin-top: 10px;
+  max-height: 40vh;
+  overflow: auto;
+  padding-right: 6px;
+}
+
+/* “Source” în detalii – păstrează stilul de buton */
+.recipe-details .news-link {
+  text-decoration: none;
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: #111827;
+  color: #fff;
+  display: inline-block;
+  box-shadow: 0 8px 18px rgba(0,0,0,.15);
+}
+
+/* =========================================================
+   MODAL (dacă folosești varianta cu modal)
+========================================================= */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.4);
+  display: grid; place-items: center;
+  padding: 16px; z-index: 50;
+}
+
+.modal-card {
+  width: min(720px, 92vw);
+  max-height: 90vh; overflow: auto;
+  background: rgba(255,255,255,.95);
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.2);
+  padding: 16px;
+}
+
+.modal-thumb { width: 100%; border-radius: 12px; aspect-ratio: 16/9; object-fit: cover; }
+.modal-title { margin: 10px 0 0; font-size: clamp(18px, 2.4vw, 22px); font-weight: 800; }
+.modal-ingredients { margin: 0; padding-left: 1.1rem; }
+
+.modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+/* butoane în modal (inclusiv “Source”) */
+.modal-actions .recipe-btn,
+.modal-actions .link-btn {
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-weight: 800;
+  background: #111827;
+  color: #fff;
+  border: none;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(0,0,0,.15);
+}
+.modal-actions .recipe-btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(0,0,0,.12);
+  box-shadow: none;
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+body.dark { color: #e5e7eb; background: #0b1020; }
+
+body.dark .page {
+  background: radial-gradient(1200px 600px at 50% 0%, #0f172a 0%, #0b1020 50%, #0b1020 100%);
+}
+
+body.dark .card,
+body.dark .home-wrap,
+body.dark .chef-card,
+body.dark .news-item,
+body.dark .shopping-item {
+  background: rgba(17,24,39,.72);
+  border-color: rgba(255,255,255,.06);
+  box-shadow: 0 12px 30px rgba(0,0,0,.5);
+}
+
+body.dark .subtitle,
+body.dark .recipe-meta,
+body.dark .hint,
+body.dark .news-link,
+body.dark .shopping-actions { color: #cbd5e1; }
+
+body.dark .back-link { background: rgba(255,255,255,.08); color: #e5e7eb; }
+body.dark .hero-btn.ghost { color: #e5e7eb; border-color: rgba(255,255,255,.14); }
+
+/* shopping page bg */
+body.dark .shopping-beauty {
+  background: radial-gradient(1200px 600px at 50% 0%, #0f172a 0%, #0b1020 50%, #0b1020 100%);
+}
+
+/* inputs / items */
+body.dark .beauty-search,
+body.dark .beauty-item {
+  background: rgba(17,24,39,.72);
+  border-color: rgba(255,255,255,.06);
+  box-shadow: 0 12px 30px rgba(0,0,0,.5);
+}
+body.dark .chip { background: rgba(17,24,39,.72); border-color: rgba(255,255,255,.06); color: #e5e7eb; }
+body.dark .ring-text { fill: #e5e7eb; }
+
+/* modal dark */
+body.dark .modal-card {
+  background: rgba(17,24,39,.9);
+  border-color: rgba(255,255,255,.08);
+  box-shadow: 0 24px 60px rgba(0,0,0,.5);
+}
+
+/* butoane ghost dark */
+body.dark .modal-actions .recipe-btn.ghost { color: #e5e7eb; border-color: rgba(255,255,255,.14); }
+body.dark .recipe-details .news-link,
+body.dark .link-btn,
+body.dark .recipe-btn { color: #fff; }
+
+/* ---- Hero image în cardul din dreapta ---- */
+.hero-poster{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:saturate(1.05) contrast(1.02);
+}
+
+/* ---- CTA responsive pe mobil ---- */
+@media (max-width: 640px){
+  .hero-cta { gap: 8px; }
+  .hero-btn, .hero-btn.ghost {
+    flex: 1 1 48%;
+    text-align: center;
+  }
+}
+
+/* (opțional) face întreg cardul clickabil dacă folosești o “stretched link”
+.stretched-link{
+  position:relative;
+  z-index:1;
+}
+.stretched-link::after{
+  content:"";
+  position:absolute; inset:0;
+}
+*/
